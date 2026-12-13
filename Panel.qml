@@ -593,13 +593,15 @@ Panel {
     // it clips.
     text: root.iconShield
     active: root.level === "urgent" || root.level === "warn"
+    // The bar's own foreground, not the theme's: on a transparent bar it is
+    // mixed against the wallpaper, and the panel below keeps root.foreground.
     foreground: {
-      if (root.helperMissing) return Qt.darker(root.foreground, 1.6)
-      if (root.level === "asleep") return Qt.darker(root.foreground, 2.0)
+      if (root.helperMissing) return Qt.darker(root.barForeground, 1.6)
+      if (root.level === "asleep") return Qt.darker(root.barForeground, 2.0)
       if (root.level === "urgent") return Commons.Color.urgent
       if (root.level === "warn") return Commons.Color.accent
-      if (root.level === "offline") return Qt.darker(root.foreground, 1.4)
-      return root.foreground
+      if (root.level === "offline") return Qt.darker(root.barForeground, 1.4)
+      return root.barForeground
     }
     tooltipText: {
       if (root.helperMissing) return "Site Sentinel: not built yet, run make in the plugin directory"
