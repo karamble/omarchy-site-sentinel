@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Armed triggers, with arm and disarm.
@@ -10,7 +11,7 @@ Column {
   spacing: Style.space(10)
 
   readonly property var alerts: panel ? panel.alertList : []
-  readonly property color fg: panel ? panel.foreground : Color.foreground
+  readonly property color fg: panel ? panel.foreground : Commons.Color.foreground
   readonly property string ff: panel ? panel.fontFamily : Style.font.family
 
   property bool adding: false
@@ -62,7 +63,7 @@ Column {
     textFormat: Text.PlainText
     visible: panel && !panel.monitoring && view.alerts.length > 0
     text: "Checking is switched off, so nothing can trigger these."
-    color: Color.urgent
+    color: Commons.Color.urgent
     font.family: view.ff
     font.pixelSize: Style.font.caption
   }
@@ -78,7 +79,7 @@ Column {
       tooltipText: "Arm a watch  (n)"
       iconText: panel ? panel.iconPlus : ""
       foreground: view.fg
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: view.ff
       fontSize: Style.font.caption
       bordered: true
@@ -130,7 +131,7 @@ Column {
 
       tone: status === "spent" || status === "expired"
             ? Qt.darker(view.fg, 1.4)
-            : (panel && !panel.monitoring ? Color.urgent : Color.accent)
+            : (panel && !panel.monitoring ? Commons.Color.urgent : Commons.Color.accent)
 
       icon: panel ? panel.iconBell : ""
       title: String(modelData.path || "") + " " + String(modelData.operator || "")
@@ -145,14 +146,14 @@ Column {
       }
 
       badges: {
-        var out = [{ text: status, tone: status === "armed" ? Color.accent : Qt.darker(view.fg, 1.3), compact: true }]
+        var out = [{ text: status, tone: status === "armed" ? Commons.Color.accent : Qt.darker(view.fg, 1.3), compact: true }]
         if (modelData.standing) out.push({ text: "standing", tone: Qt.darker(view.fg, 1.2), compact: true })
         return out
       }
 
       actionIcon: panel ? panel.iconTrash : ""
       actionTooltip: view.confirming === index ? "Click again to confirm" : "Disarm  (x)"
-      actionTone: Color.urgent
+      actionTone: Commons.Color.urgent
       actionActive: view.confirming === index
 
       onActivated: if (panel) panel.cursor = index

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One row of a list: a leading glyph, an eliding title, an optional second line
@@ -12,7 +13,7 @@ Rectangle {
   property string title: ""
   property string subtitle: ""
   // Drives the leading glyph and the hover tint.
-  property color tone: Color.accent
+  property color tone: Commons.Color.accent
   // An urgent row keeps a visible edge without the pointer on it.
   property bool urgent: false
   property string fontFamily: Style.font.family
@@ -26,7 +27,7 @@ Rectangle {
   // An optional trailing action, with its own hit target.
   property string actionIcon: ""
   property string actionTooltip: ""
-  property color actionTone: Color.urgent
+  property color actionTone: Commons.Color.urgent
   // Keeps the action lit between asking and confirming.
   property bool actionActive: false
 
@@ -85,7 +86,7 @@ Rectangle {
         Layout.fillWidth: true
         textFormat: Text.PlainText
         text: row.title
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: row.fontFamily
         font.pixelSize: Style.font.bodySmall
         elide: Text.ElideRight
@@ -96,7 +97,7 @@ Rectangle {
         visible: row.subtitle !== ""
         textFormat: Text.PlainText
         text: row.subtitle
-        color: Qt.darker(Color.foreground, 1.5)
+        color: Qt.darker(Commons.Color.foreground, 1.5)
         font.family: row.fontFamily
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight
@@ -109,7 +110,7 @@ Rectangle {
       delegate: Badge {
         Layout.alignment: Qt.AlignVCenter
         text: modelData.text !== undefined ? modelData.text : ""
-        tone: modelData.tone !== undefined ? modelData.tone : Color.accent
+        tone: modelData.tone !== undefined ? modelData.tone : Commons.Color.accent
         loud: modelData.loud === true
         compact: modelData.compact === true
         fontFamily: row.fontFamily
@@ -128,7 +129,7 @@ Rectangle {
         text: row.actionIcon
         // Quiet until aimed at, then it says what it is.
         color: (actionMouse.containsMouse || row.actionActive || row.actionHasCursor)
-               ? row.actionTone : Qt.darker(Color.foreground, 1.8)
+               ? row.actionTone : Qt.darker(Commons.Color.foreground, 1.8)
         font.family: row.fontFamily
         font.pixelSize: Style.font.body
 

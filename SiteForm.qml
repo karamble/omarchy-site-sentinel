@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The add-a-site form. Three fields and two buttons, in one explicit tab ring.
@@ -8,7 +9,7 @@ Column {
 
   property var panel: null
   property string fontFamily: Style.font.family
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
 
   signal submitted(string url, string name, string expect)
   signal cancelled()
@@ -56,7 +57,7 @@ Column {
       width: parent.width
       placeholderText: parent.placeholder
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: form.fontFamily
       Keys.onEscapePressed: form.cancelled()
       onAccepted: form.submit()
@@ -100,7 +101,7 @@ Column {
       id: saveButton
       text: "Watch it"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: form.fontFamily
       bordered: true
       focusable: true
@@ -111,7 +112,7 @@ Column {
       id: cancelButton
       text: "Cancel"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: form.fontFamily
       bordered: true
       focusable: true

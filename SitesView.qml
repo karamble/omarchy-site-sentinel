@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The watched list, with add, pause and remove.
@@ -10,7 +11,7 @@ Column {
   spacing: Style.space(10)
 
   readonly property var rows: panel ? panel.rows : []
-  readonly property color fg: panel ? panel.foreground : Color.foreground
+  readonly property color fg: panel ? panel.foreground : Commons.Color.foreground
   readonly property string ff: panel ? panel.fontFamily : Style.font.family
 
   property bool adding: false
@@ -76,7 +77,7 @@ Column {
       tooltipText: "Add a site  (n)"
       iconText: panel ? panel.iconPlus : ""
       foreground: view.fg
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: view.ff
       fontSize: Style.font.caption
       bordered: true
@@ -124,7 +125,7 @@ Column {
       hasCursor: panel && panel.cursor === index
       actionIndex: panel ? panel.actionIndex : 0
 
-      tone: panel ? panel.toneFor(String(modelData.severity)) : Color.accent
+      tone: panel ? panel.toneFor(String(modelData.severity)) : Commons.Color.accent
       urgent: String(modelData.severity) === "urgent"
       icon: modelData.enabled ? (panel ? panel.iconGlobe : "") : (panel ? panel.iconPause : "")
 
@@ -145,7 +146,7 @@ Column {
 
       actionIcon: panel ? panel.iconTrash : ""
       actionTooltip: view.confirming === index ? "Click again to confirm" : "Stop watching  (x)"
-      actionTone: Color.urgent
+      actionTone: Commons.Color.urgent
       actionActive: view.confirming === index
 
       // The mouse does what the keyboard does: the row toggles, the trash

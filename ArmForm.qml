@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The arm-a-watch form. Which fields are shown depends on the operator the
@@ -9,7 +10,7 @@ Column {
 
   property var panel: null
   property string fontFamily: Style.font.family
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
 
   // Emits the argument list for the helper, so the panel and the command line
   // put the same thing on the wire.
@@ -106,7 +107,7 @@ Column {
       id: pathMenu
       width: form.width
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: form.fontFamily
       options: {
         var out = []
@@ -134,7 +135,7 @@ Column {
     ButtonGroup {
       id: opMenu
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: form.fontFamily
       options: {
         var out = []
@@ -158,7 +159,7 @@ Column {
       ButtonGroup {
         id: aboveBelow
         foreground: form.foreground
-        accent: Color.accent
+        accent: Commons.Color.accent
         fontFamily: form.fontFamily
         options: [
           { value: "above", label: "above" },
@@ -172,7 +173,7 @@ Column {
         width: Style.space(90)
         placeholderText: "10"
         foreground: form.foreground
-        accent: Color.accent
+        accent: Commons.Color.accent
         font.family: form.fontFamily
         validator: DoubleValidator { }
         Keys.onEscapePressed: form.cancelled()
@@ -190,7 +191,7 @@ Column {
       width: form.width
       placeholderText: "true"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: form.fontFamily
       Keys.onEscapePressed: form.cancelled()
       onAccepted: form.submit()
@@ -206,7 +207,7 @@ Column {
       width: form.width
       placeholderText: "2h"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: form.fontFamily
       Keys.onEscapePressed: form.cancelled()
       onAccepted: form.submit()
@@ -222,7 +223,7 @@ Column {
       width: form.width
       text: "30d"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: form.fontFamily
       Keys.onEscapePressed: form.cancelled()
       onAccepted: form.submit()
@@ -238,7 +239,7 @@ Column {
       width: form.width
       placeholderText: "why this matters"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: form.fontFamily
       Keys.onEscapePressed: form.cancelled()
       onAccepted: form.submit()
@@ -251,7 +252,7 @@ Column {
     label: "Ring every time, not just once"
     checked: false
     foreground: form.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
     fontFamily: form.fontFamily
     // Toggle is stateless about the value and emits clicked(), not toggled().
     onClicked: standing.checked = !standing.checked
@@ -264,7 +265,7 @@ Column {
       id: saveButton
       text: "Arm it"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: form.fontFamily
       bordered: true
       focusable: true
@@ -275,7 +276,7 @@ Column {
       id: cancelButton
       text: "Cancel"
       foreground: form.foreground
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: form.fontFamily
       bordered: true
       focusable: true

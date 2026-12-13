@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One row per site, worst first, with the two day counts as bubbles.
@@ -33,7 +34,7 @@ Column {
     text: panel && panel.siteCount === 0
           ? "No sites are being watched yet. Nothing leaves this machine until you add one."
           : "Nothing has been checked yet."
-    color: Qt.darker(panel ? panel.foreground : Color.foreground, 1.3)
+    color: Qt.darker(panel ? panel.foreground : Commons.Color.foreground, 1.3)
     font.family: panel ? panel.fontFamily : Style.font.family
     font.pixelSize: Style.font.bodySmall
   }
@@ -50,7 +51,7 @@ Column {
       hasCursor: panel && panel.cursor === index
       actionIndex: panel ? panel.actionIndex : 0
 
-      tone: panel ? panel.toneFor(String(modelData.severity)) : Color.accent
+      tone: panel ? panel.toneFor(String(modelData.severity)) : Commons.Color.accent
       urgent: String(modelData.severity) === "urgent"
 
       // The glyph follows severity, not just up or down: a site that answers
@@ -88,9 +89,9 @@ Column {
         }
         if (modelData.certChecked) {
           if (!modelData.certCoversHost)
-            out.push({ text: "wrong host", tone: Color.urgent, loud: true, compact: true })
+            out.push({ text: "wrong host", tone: Commons.Color.urgent, loud: true, compact: true })
           else if (!modelData.certValid)
-            out.push({ text: "cert invalid", tone: Color.urgent, loud: true, compact: true })
+            out.push({ text: "cert invalid", tone: Commons.Color.urgent, loud: true, compact: true })
           else
             out.push({
               text: "TLS " + modelData.certDays + "d",
@@ -116,18 +117,18 @@ Column {
     }
   }
 
-  readonly property color fg: panel ? panel.foreground : Color.foreground
+  readonly property color fg: panel ? panel.foreground : Commons.Color.foreground
 
   function certTone(days) {
-    if (!panel) return Color.accent
-    if (days <= panel.certUrgentDays) return Color.urgent
-    if (days <= panel.certWarnDays) return Color.accent
+    if (!panel) return Commons.Color.accent
+    if (days <= panel.certUrgentDays) return Commons.Color.urgent
+    if (days <= panel.certWarnDays) return Commons.Color.accent
     return panel.toneOk
   }
 
   function domainTone(days) {
-    if (!panel) return Color.accent
-    if (days <= panel.domainWarnDays) return Color.accent
+    if (!panel) return Commons.Color.accent
+    if (days <= panel.domainWarnDays) return Commons.Color.accent
     return Qt.darker(panel.foreground, 1.2)
   }
 }

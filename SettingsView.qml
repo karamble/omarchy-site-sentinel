@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Cadences, thresholds, the kill switch and the MCP endpoint.
@@ -9,7 +10,7 @@ Column {
   property var panel: null
   spacing: Style.space(14)
 
-  readonly property color fg: panel ? panel.foreground : Color.foreground
+  readonly property color fg: panel ? panel.foreground : Commons.Color.foreground
   readonly property string ff: panel ? panel.fontFamily : Style.font.family
 
   // ---- the view contract. Settings are controls, not rows, so the cursor has
@@ -71,7 +72,7 @@ Column {
       width: Style.space(80)
       text: String(parent.value)
       foreground: view.fg
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: view.ff
       validator: IntValidator { bottom: 1 }
       onAccepted: {
@@ -97,7 +98,7 @@ Column {
       label: panel && panel.monitoring ? "Checking is on" : "Checking is off"
       checked: panel ? panel.monitoring : true
       foreground: view.fg
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: view.ff
       onClicked: if (panel) panel.toggleMonitoring()
     }
@@ -167,7 +168,7 @@ Column {
       label: panel && panel.mcpEnabled ? "MCP endpoint is answering" : "MCP endpoint is off"
       checked: panel ? panel.mcpEnabled : false
       foreground: view.fg
-      accent: Color.accent
+      accent: Commons.Color.accent
       fontFamily: view.ff
       onClicked: if (panel) panel.setMCP(!panel.mcpEnabled)
     }
@@ -179,7 +180,7 @@ Column {
         text: "Show MCP entry"
         tooltipText: "Prints the entry to paste into an agent's config"
         foreground: view.fg
-        accent: Color.accent
+        accent: Commons.Color.accent
         fontFamily: view.ff
         fontSize: Style.font.caption
         bordered: true
@@ -192,7 +193,7 @@ Column {
         text: "New token"
         tooltipText: "Mints a new API token, locking out every client holding the old one"
         foreground: view.fg
-        accent: Color.urgent
+        accent: Commons.Color.urgent
         fontFamily: view.ff
         fontSize: Style.font.caption
         bordered: true

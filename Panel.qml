@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The bar answers "is anything wrong with a site right now". The panel opens on
@@ -115,7 +116,7 @@ Panel {
   // The site a remove was asked for, cleared as soon as the answer is in.
   property string pendingRemoval: ""
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property var rows: snap && snap.rows ? snap.rows : []
@@ -182,8 +183,8 @@ Panel {
   readonly property color toneOk: "#22c55e"
 
   function toneFor(sev) {
-    if (sev === "urgent") return Color.urgent
-    if (sev === "warn") return Color.accent
+    if (sev === "urgent") return Commons.Color.urgent
+    if (sev === "warn") return Commons.Color.accent
     if (sev === "info") return Qt.darker(root.foreground, 1.2)
     return root.toneOk
   }
@@ -587,8 +588,8 @@ Panel {
     foreground: {
       if (root.helperMissing) return Qt.darker(root.foreground, 1.6)
       if (root.level === "asleep") return Qt.darker(root.foreground, 2.0)
-      if (root.level === "urgent") return Color.urgent
-      if (root.level === "warn") return Color.accent
+      if (root.level === "urgent") return Commons.Color.urgent
+      if (root.level === "warn") return Commons.Color.accent
       if (root.level === "offline") return Qt.darker(root.foreground, 1.4)
       return root.foreground
     }
@@ -752,8 +753,8 @@ Panel {
                   if (root.certProblems > 0) return root.certProblems + " CERTIFICATES NEED ATTENTION"
                   return "ALL " + root.siteCount + " UP"
                 }
-                color: root.level === "urgent" ? Color.urgent
-                     : root.level === "warn" ? Color.accent
+                color: root.level === "urgent" ? Commons.Color.urgent
+                     : root.level === "warn" ? Commons.Color.accent
                      : Qt.darker(root.foreground, 1.4)
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
@@ -777,7 +778,7 @@ Panel {
                   : "Check every site now  (r)"
                 iconText: root.iconRefresh
                 foreground: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 fontFamily: root.fontFamily
                 fontSize: Style.font.caption
                 bordered: true
@@ -804,7 +805,7 @@ Panel {
               ]
               value: root.view === "alerts" || root.view === "settings" ? "" : root.view
               foreground: root.foreground
-              accent: Color.accent
+              accent: Commons.Color.accent
               fontFamily: root.fontFamily
               onChanged: function (v) { if (v) root.setView(v) }
             }
@@ -819,7 +820,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 textFormat: Text.PlainText
                 text: root.iconBell
-                color: (!root.monitoring && root.armedCount > 0) ? Color.urgent : root.foreground
+                color: (!root.monitoring && root.armedCount > 0) ? Commons.Color.urgent : root.foreground
                 opacity: root.view === "alerts" ? 1.0 : (bellHover.hovered ? 0.8 : 0.45)
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.icon
@@ -849,7 +850,7 @@ Panel {
                   width: Style.space(6)
                   height: width
                   radius: width / 2
-                  color: !root.monitoring ? Color.urgent : Color.accent
+                  color: !root.monitoring ? Commons.Color.urgent : Commons.Color.accent
                 }
               }
 
@@ -895,7 +896,7 @@ Panel {
               tooltipText: "Runs make in the plugin directory, in a terminal"
               iconText: root.iconRefresh
               foreground: root.foreground
-              accent: Color.accent
+              accent: Commons.Color.accent
               fontFamily: root.fontFamily
               bordered: true
               focusable: true
@@ -920,7 +921,7 @@ Panel {
                 wrapMode: Text.WordWrap
                 textFormat: Text.PlainText
                 text: "The helper is older than the source. Rebuild it, or the daemon keeps running the previous version."
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -932,7 +933,7 @@ Panel {
                 tooltipText: "Runs make in the plugin directory, then restarts the shell"
                 iconText: root.iconRefresh
                 foreground: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 fontFamily: root.fontFamily
                 fontSize: Style.font.caption
                 bordered: true
@@ -949,7 +950,7 @@ Panel {
             textFormat: Text.PlainText
             visible: root.actionError !== "" || (root.lastError !== "" && !root.helperMissing)
             text: root.actionError !== "" ? root.actionError : root.lastError
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
           }
