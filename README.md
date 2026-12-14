@@ -97,6 +97,16 @@ for standing. Arm one from the panel, the command line or MCP:
 the condition, the time and your reason, and no values, so it stays true
 whenever it arrives.
 
+## The daemon and its token
+
+The panel and the `sentinel` commands reach the daemon over plain http on
+loopback, with the token from `sites.json`. Before the token is sent, the
+helper looks up the listening end of that very connection in the kernel's
+socket table (`/proc/net/tcp`) and sends nothing unless it belongs to you. A
+program holding the port while the daemon is down or restarting gets a closed
+connection, not the token. The daemon refuses to listen anywhere but loopback,
+and the helper refuses to connect anywhere else.
+
 ## MCP endpoint
 
 Site Sentinel can serve MCP on loopback behind a bearer token, so an agent you

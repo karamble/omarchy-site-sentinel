@@ -1,4 +1,6 @@
-// Package client talks to a running daemon over its loopback API.
+// Package client talks to a running daemon over its loopback API. The token
+// goes only to a listener the kernel says belongs to the user running this
+// process; see package peer.
 package client
 
 import (
@@ -13,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/karamble/omarchy-site-sentinel/peer"
 	"github.com/karamble/omarchy-site-sentinel/sites"
 )
 
@@ -36,7 +39,7 @@ func New(addr, storePath string) (*Client, error) {
 	return &Client{
 		Addr:  addr,
 		Token: store.APIToken,
-		HTTP:  &http.Client{Timeout: 30 * time.Second},
+		HTTP:  peer.Client(30 * time.Second),
 	}, nil
 }
 
@@ -51,8 +54,8 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 		reader = bytes.NewReader(raw)
 	}
 
-	url := "http://" + strings.TrimPrefix(c.Addr, "http://") + path
-	req, err := http.NewRequestWithContext(ctx, method, url, reader)
+	target := "http://" + strings.TrimPrefix(c.Addr, "http://") + path
+	req, err := http.NewRequestWithContext(ctx, method, target, reader)
 	if err != nil {
 		return err
 	}
@@ -63,6 +66,9 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
+		if peer.Refused(err) {
+			return fmt.Errorf("not talking to %s: %w", c.Addr, peer.Reason(err))
+		}
 		return fmt.Errorf("the daemon is not answering on %s: %w", c.Addr, err)
 	}
 	defer resp.Body.Close()

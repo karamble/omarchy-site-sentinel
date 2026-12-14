@@ -17,6 +17,7 @@ import (
 	"github.com/karamble/omarchy-site-sentinel/alerts"
 	"github.com/karamble/omarchy-site-sentinel/api"
 	"github.com/karamble/omarchy-site-sentinel/monitor"
+	"github.com/karamble/omarchy-site-sentinel/peer"
 	"github.com/karamble/omarchy-site-sentinel/sites"
 	filestore "github.com/karamble/omarchy-site-sentinel/store"
 )
@@ -28,6 +29,11 @@ func runDaemon(args []string) error {
 	debug := fs.Bool("debug", false, "log every request")
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	// Plain http with a bearer token is only sound on this machine, so an
+	// address off it is refused rather than served.
+	if err := peer.RequireLoopback(*addr); err != nil {
+		return fmt.Errorf("refusing to listen: %w", err)
 	}
 
 	level := slog.LevelInfo
